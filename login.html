@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<title>تسجيل الدخول</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+.login-page{
+margin:0;
+font-family:'Cairo',sans-serif;
+background:linear-gradient(135deg,#c9d6ff,#e2e2e2);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* الكارت */
+
+.container{
+display:flex;
+flex-direction:row-reverse;
+width:1000px;
+height:520px;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(10px);
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* الجزء الأزرق */
+
+.left{
+width:50%;
+background:linear-gradient(135deg,#4facfe,#6a82fb);
+color:white;
+padding:60px 40px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.left h2{
+font-size:34px;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.left p{
+font-size:19px;
+line-height:1.8;
+}
+
+/* الفورم */
+
+.right{
+width:50%;
+padding:50px;
+}
+
+/* اختيار الدور */
+
+.role-select{
+display:flex;
+background:rgba(200,210,255,0.4);
+border-radius:30px;
+padding:5px;
+margin-bottom:20px;
+}
+
+.role-select button{
+flex:1;
+border:none;
+background:transparent;
+padding:12px;
+border-radius:25px;
+cursor:pointer;
+font-weight:700;
+font-size:17px;
+}
+
+.role-select button.active{
+background:white;
+}
+
+/* تسجيل دخول / انشاء حساب */
+
+.tabs{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-bottom:20px;
+}
+
+.tabs button{
+border:none;
+background:none;
+cursor:pointer;
+font-weight:700;
+font-size:18px;
+color:#777;
+}
+
+.tabs button.active{
+color:#4f6df5;
+border-bottom:3px solid #4f6df5;
+}
+
+/* الفورم */
+
+.form{
+display:none;
+}
+
+.form.active{
+display:block;
+}
+
+input{
+width:100%;
+padding:16px;
+margin:12px 0;
+border-radius:14px;
+border:1px solid #ccc;
+font-size:17px;
+font-weight:600;
+}
+
+/* زرار */
+
+button.submit{
+width:100%;
+padding:16px;
+border:none;
+background:rgba(150,190,255,0.7);
+color:#1f3fb7;
+border-radius:25px;
+font-size:19px;
+cursor:pointer;
+font-weight:700;
+margin-top:10px;
+transition:0.3s;
+}
+
+button.submit:hover{
+background:rgba(150,190,255,1);
+}
+
+</style>
+
+</head>
+
+<body class="login-page">
+
+<div class="container">
+
+<div class="left">
+
+<h2>مرحبا بك في منصة معرض الوسائل التعليمية</h2>
+
+<p>
+قم بتسجيل الدخول أو إنشاء حساب جديد لرفع الوسائل التعليمية أو استعراض أفضل الأعمال
+</p>
+
+</div>
+
+<div class="right">
+
+<div class="role-select">
+<button id="studentBtn" class="active" onclick="selectRole(this)">طالب</button>
+<button id="teacherBtn" onclick="selectRole(this)">عضو هيئة تدريس</button>
+</div>
+
+<div class="tabs">
+
+<button onclick="showLogin()" id="loginTab" class="active">تسجيل الدخول</button>
+
+<button onclick="showSignup()" id="signupTab">إنشاء حساب</button>
+
+</div>
+
+<!-- تسجيل الدخول -->
+
+<div class="form active" id="loginForm">
+
+<input type="text" id="loginUser" placeholder="اسم المستخدم">
+
+<input type="password" placeholder="كلمة المرور">
+
+<button class="submit" onclick="login()">تسجيل الدخول</button>
+
+</div>
+
+<!-- إنشاء حساب -->
+
+<div class="form" id="signupForm">
+
+<input type="text" id="signupName" placeholder="الاسم">
+
+<input type="text" placeholder="اللقب">
+
+<input type="password" placeholder="كلمة المرور">
+
+<input type="password" placeholder="تأكيد كلمة المرور">
+
+<button class="submit" onclick="signup()">إنشاء حساب</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showLogin(){
+
+document.getElementById("loginForm").classList.add("active");
+document.getElementById("signupForm").classList.remove("active");
+
+document.getElementById("loginTab").classList.add("active");
+document.getElementById("signupTab").classList.remove("active");
+
+}
+
+function showSignup(){
+
+document.getElementById("signupForm").classList.add("active");
+document.getElementById("loginForm").classList.remove("active");
+
+document.getElementById("signupTab").classList.add("active");
+document.getElementById("loginTab").classList.remove("active");
+
+}
+
+function login(){
+
+let username=document.getElementById("loginUser").value;
+
+localStorage.setItem("username",username);
+
+window.location.href="index.html";
+
+}
+
+function signup(){let username=document.getElementById("signupName").value;
+
+localStorage.setItem("username",username);
+
+window.location.href="index.html";
+
+}
+
+function selectRole(btn){
+
+let roles=document.querySelectorAll(".role-select button");
+
+roles.forEach(r=>{
+r.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>معرض الوسائل التعليمية</title>
+
+  <!-- خط احترافي -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+
+async function loadTools() {
+
+  const response = await fetch("http://localhost:5000/tools");
+  const tools = await response.json();
+
+  const gallery = document.getElementById("gallery-container");
+
+  gallery.innerHTML = "";
+
+  tools.forEach(tool => {
+
+    const card = `
+      <div class="tool-card">
+        <h3>${tool.name}</h3>
+        <p>${tool.description}</p>
+        <a href="http://localhost:5000/uploads/${tool.file}" target="_blank">
+        عرض الملف
+        </a>
+      </div>
+    `;
+
+    gallery.innerHTML += card;
+
+  });
+
+}
+
+loadTools();
+
+</script>
+<div id="gallery-container"></div>
+<body>
+
+  <nav class="navbar">
+    
+    <!-- اللوجو + اسم المنصة -->
+    <div class="nav-right">
+      <img src="images/logo.png" alt="logo" class="logo">
+      <span class="site-title">منصة معرض الوسائل التعليمية</span>
+    </div>
+
+    <!-- الروابط -->
+    <div class="nav-center">
+      <a href="index.html">الصفحة الرئيسية</a>
+      <a href="gallery.html">معرض الوسائل</a>
+      <a href="index.html#upload">ارفع وسيلتك</a>
+      <a href="support.html">الدعم الفني</a>
+    </div>
+
+    <!-- الأزرار -->
+<div id="authButtons">
+
+<a href="login.html">تسجيل الدخول</a>
+
+<a href="login.html">إنشاء حساب</a>
+
+</div>
+
+<div id="userArea">
+
+
+
+</div>
+
+
+  </nav>
